@@ -1,1 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>von Neumann // system</title>
 
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: #00ff88;
+      font-family: "Courier New", monospace;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    header {
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    h1 {
+      font-size: 40px;
+      text-shadow: 0 0 10px #00ff88;
+    }
+
+    section {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .terminal {
+      background: rgba(0,0,0,0.8);
+      border: 1px solid #00ff88;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background: #00ff88;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+  <h1>John von Neumann</h1>
+  <p>> loading system...</p>
+</header>
+
+<section>
+  <div class="terminal">
+    <p>> Quem foi?</p>
+    <p>
+      Matemático e cientista responsável pela base da computação moderna.
+    </p>
+  </div>
+
+  <div class="terminal">
+    <p>> Contribuições:</p>
+    <p>- Arquitetura de computadores</p>
+    <p>- Teoria dos jogos</p>
+    <p>- Inteligência artificial inicial</p>
+  </div>
+
+  <div class="terminal">
+    <p>> Status:</p>
+    <p>LEGADO ATIVO<span class="cursor"></span></p>
+  </div>
+</section>
+
+<footer>
+  <p>> system powered by github pages</p>
+</footer>
+
+<script>
+  const canvas = document.getElementById("matrix");
+  const ctx = canvas.getContext("2d");
+
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+
+  const letters = "01";
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+
+  const drops = [];
+
+  for (let i = 0; i < columns; i++) {
+    drops[i] = 1;
+  }
+
+  function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ff88";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 33);
+</script>
+
+</body>
+</html>
